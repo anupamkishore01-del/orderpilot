@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>OrderPilot • Delivery desk</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f8f5ee;
+        color: #272924;
+        font:
+          15px/1.5 "Segoe UI",
+          sans-serif;
+        --line: #e5e1d7;
+        --orange: #ba4422;
+      }
+      main,
+      header {
+        width: min(1220px, 94%);
+        margin: auto;
+      }
+      header,
+      .flex,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        height: 72px;
+        border-bottom: 1px solid #d9d5ca;
+      }
+      .logo {
+        font-size: 23px;
+        font-weight: 750;
+        letter-spacing: -1px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logo svg {
+        width: 32px;
+      }
+      small,
+      time {
+        color: #706e64;
+        font-size: 13px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 33px 0 28px;
+      }
+      .hero svg {
+        position: absolute;
+        width: 410px;
+        right: 0;
+        top: 3px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font: normal clamp(40px, 5vw, 61px)/1.1 Georgia;
+        letter-spacing: -2.6px;
+      }
+      .hero p {
+        margin-top: 9px;
+        color: #67675e;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 25% 48% 27%;
+        background: #fffefa;
+        border: 1px solid #ded9cc;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 6px 19px #4a341408;
+      }
+      aside,
+      article,
+      section {
+        min-width: 0;
+      }
+      article {
+        padding: 26px 30px;
+        border-inline: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 23px;
+      }
+      aside {
+        background: #fcfbf7;
+      }
+      button,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      button:hover {
+        color: var(--orange);
+      }
+      button:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid #b44718;
+      }
+      nav {
+        padding: 0 19px;
+        border-bottom: 1px solid var(--line);
+        justify-content: start;
+        gap: 24px;
+      }
+      nav button {
+        padding: 19px 0 14px;
+        color: #736e64;
+        border-bottom: 3px solid transparent;
+        font-weight: 600;
+      }
+      nav .on {
+        color: var(--orange);
+        border-color: currentColor;
+      }
+      .ticket {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        padding: 19px 16px;
+        gap: 13px;
+        width: 100%;
+        border-bottom: 1px solid var(--line);
+      }
+      .ticket:hover {
+        background: #faf4ea;
+      }
+      .ticket.active {
+        background: #ffecde;
+        box-shadow: inset 4px 0 #d55a2c;
+      }
+      .avatar {
+        flex: none;
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-weight: 650;
+        font-size: 13px;
+        color: #493e34;
+      }
+      .ticket b,
+      .ticket small {
+        display: block;
+      }
+      .ticket small {
+        margin-top: 3px;
+      }
+      .ticket b {
+        font-size: 14px;
+      }
+      .tag {
+        font-size: 12px;
+        background: #e1efe4;
+        color: #285f42;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+      .tag.warn {
+        background: #ffe7d5;
+        color: #a53b1e;
+      }
+      h2 {
+        font: normal 29px Georgia;
+        letter-spacing: -0.9px;
+      }
+      .caption {
+        display: block;
+        font-weight: 650;
+        color: #716f65;
+        font-size: 12px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      #message {
+        font-size: 18px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .reply {
+        background: #f4f4eb;
+        border-radius: 12px;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      .reply .caption {
+        color: #396145;
+      }
+      form {
+        margin-top: auto;
+        border: 1px solid #d9d5c9;
+        border-radius: 12px;
+        padding: 14px;
+        background: white;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 66px;
+        border: 0;
+        background: transparent;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .action {
+        background: #b84420;
+        color: white;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+      .action:hover {
+        background: #983414;
+        color: white;
+      }
+      section {
+        padding: 27px 23px;
+      }
+      h3 {
+        font-weight: 650;
+        font-size: 16px;
+      }
+      dl {
+        font-size: 14px;
+        margin: 18px 0;
+      }
+      dt {
+        color: #706e64;
+      }
+      dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      dl .flex {
+        padding: 6px 0;
+        flex-wrap: wrap;
+      }
+      .rule {
+        border-block: 1px solid var(--line);
+        padding: 22px 0;
+        margin: 20px 0;
+      }
+      .rule b {
+        color: #a73c1a;
+      }
+      .rule p {
+        font-size: 14px;
+        margin-top: 8px;
+        color: #57574f;
+      }
+      details {
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          12px/1.55 Consolas,
+          monospace;
+      }
+      footer {
+        margin: 18px 0;
+        color: #706e64;
+        font-size: 13px;
+      }
+      .pad {
+        padding: 20px;
+      }
+      @media (max-width: 990px) {
+        .workspace {
+          grid-template-columns: 32% 68%;
+        }
+        section {
+          grid-column: 1/-1;
+          border-top: 1px solid var(--line);
+        }
+        .hero svg {
+          width: 310px;
+        }
+        .ticket {
+          padding: 15px 9px;
+        }
+      }
+      @media (max-width: 760px) {
+        .hero svg {
+          display: none;
+        }
+        .workspace {
+          display: block;
+        }
+        #list {
+          display: flex;
+          overflow: auto;
+        }
+        .ticket {
+          min-width: 195px;
+        }
+        article {
+          padding: 20px;
+          border: 0;
+        }
+        header time {
+          font-size: 12px;
+        }
+        .logo {
+          font-size: 19px;
+        }
+        .hero {
+          padding: 22px 0;
+        }
+        form small {
+          font-size: 11px;
+        }
+        h2 {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 36 36" fill="#c64820">
+          <path
+            d="M1 10 18 1l17 9-17 9zM1 13l15 8v15L1 27zm34 0-15 8v15l15-9z"
+          /></svg
+        >OrderPilot
+      </div>
+      <time>Demo date &nbsp; · &nbsp; 15 Jun 2026</time>
+    </header>
+    <main>
+      <div class="hero">
+        <h1>Delivery desk</h1>
+        <p>Check an order and prepare a policy-backed reply.</p>
+        <svg viewBox="0 0 420 155" aria-hidden="true">
+          <g fill="none" stroke="#c75832" stroke-width="2">
+            <path
+              stroke-dasharray="5 6"
+              d="M18 94C58 8 132 41 101 83S62 32 161 63S289 156 394 60"
+            />
+            <circle cx="18" cy="94" r="5" />
+            <path fill="#ce522b" d="M394 61q-26-31 0-34 26 3 0 34" />
+            <circle cx="394" cy="40" r="4" fill="#fff" />
+          </g>
+          <ellipse cx="230" cy="132" rx="86" ry="8" fill="#e5dcc9" />
+          <g
+            stroke="#492d1e"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            transform="translate(149,11) rotate(-7 76 62)"
+          >
+            <path fill="#ffd495" d="M5 32 83 6l67 30-76 30z" />
+            <path fill="#edaa61" d="M5 32v61l69 34V66z" />
+            <path fill="#c87639" d="M74 66v61l76-32V36z" />
+            <path fill="#fcf0cf" d="M35 22 55 15l68 31v24l-19 8V54z" />
+            <path fill="#fffceb" d="M17 55 55 73v29L17 84z" />
+            <path
+              d="m22 65 27 13m-27-8 16 8m-16-3 25 12M128 92V74m-5 7 5-7 5 3m5 10V69m-5 7 5-7 5 3"
+              fill="none"
+            />
+          </g>
+        </svg>
+      </div>
+      <div class="workspace">
+        <aside>
+          <nav>
+            <button id="all" class="on">Requests</button
+            ><button id="review">Review <span id="count">0</span></button>
+          </nav>
+          <div id="list"></div>
+        </aside>
+        <article>
+          <div class="flex">
+            <h2 id="name">Request</h2>
+            <span id="decision" class="tag" role="status"></span>
+          </div>
+          <div>
+            <span class="caption">Customer message</span>
+            <p id="message"></p>
+          </div>
+          <div class="reply">
+            <span class="caption">Suggested reply</span>
+            <p id="answer"></p>
+          </div>
+          <form>
+            <textarea
+              id="input"
+              placeholder="Try “Please refund OP102”"
+              aria-label="New customer message"
+              maxlength="1200"
+              required
+            ></textarea>
+            <div class="flex">
+              <small>Sample IDs &nbsp; OP101 – OP105</small
+              ><button class="action">Check request →</button>
+            </div>
+          </form>
+        </article>
+        <section>
+          <h3>Order details</h3>
+          <dl id="facts"></dl>
+          <div class="rule">
+            <span class="caption">Policy reference</span><b id="policy"></b>
+            <p id="text"></p>
+          </div>
+          <details>
+            <summary>View agent trace</summary>
+            <pre id="raw"></pre>
+          </details>
+        </section>
+      </div>
+      <footer>
+        Sample inbox · Review shows escalations from this session. No messages
+        or payments are sent.
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        cases = [
+          ["Maya Shah", "Late delivery", "How late is order OP102?", "#ffd5b2"],
+          ["Ravi Kumar", "Refund request", "Please refund OP102.", "#d5e5cf"],
+          [
+            "Anita Roy",
+            "Missing parcel",
+            "OP103 says delivered but I never received it.",
+            "#e3dcfa",
+          ],
+          ["Dev Nair", "Arrival date", "When should OP101 arrive?", "#f6e4a8"],
+          ["Sara Ali", "Missing order ID", "Where is my parcel?", "#cce4ed"],
+        ];
+      let filter = false,
+        active,
+        seq = 0;
+      function list() {
+        $("list").replaceChildren();
+        const flagged = cases.filter((t) => t[4]?.decision === "escalate");
+        $("count").textContent = flagged.length;
+        $("all").classList.toggle("on", !filter);
+        $("review").classList.toggle("on", filter);
+        for (const t of filter ? flagged : cases) {
+          let b = document.createElement("button");
+          b.className = "ticket" + (t === active ? " active" : "");
+          b.innerHTML =
+            '<span class="avatar"></span><span><b></b><small></small></span>';
+          b.firstChild.style.background = t[3];
+          b.firstChild.textContent = t[0]
+            .split(" ")
+            .map((w) => w[0])
+            .join("");
+          b.querySelector("b").textContent = t[0];
+          b.querySelector("small").textContent = t[1];
+          b.onclick = () => show(t);
+          $("list").append(b);
+        }
+        if (!$("list").children.length)
+          $("list").innerHTML =
+            '<p class="pad">Open a refund request to add it here.</p>';
+      }
+      $("all").onclick = () => {
+        filter = false;
+        list();
+      };
+      $("review").onclick = () => {
+        filter = true;
+        list();
+        const first = cases.find((t) => t[4]?.decision === "escalate");
+        if (first) show(first);
+      };
+      async function show(t) {
+        const id = ++seq;
+        active = t;
+        list();
+        $("name").textContent = t[0];
+        $("message").textContent = t[2];
+        $("decision").textContent = "Checking…";
+        for (const k of ["answer", "facts", "policy", "text", "raw"])
+          $(k).replaceChildren();
+        try {
+          if (!t[4]) {
+            const res = await fetch("/run", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ input: t[2] }),
+            });
+            if (!res.ok) throw Error();
+            t[4] = await res.json();
+          }
+          list();
+          if (id !== seq) return;
+          const r = t[4];
+          $("decision").className =
+            "tag" + (r.decision === "answer" ? "" : " warn");
+          $("decision").textContent = {
+            answer: "Ready to reply",
+            ask_id: "Needs ID",
+            escalate: "Human review",
+          }[r.decision];
+          $("answer").textContent = r.answer;
+          $("policy").textContent = r.policy
+            ? r.policy + " · " + r.passage.title
+            : "No policy applied";
+          $("text").textContent = r.passage?.text || r.reason;
+          $("raw").textContent = JSON.stringify(r, null, 2);
+          for (const [key, value] of Object.entries({
+            "Order ID": r.order_id,
+            Status: r.facts?.status?.replaceAll("_", " "),
+            Estimated: r.facts?.estimated_date,
+            Delivered: r.facts?.delivered_date,
+          })) {
+            const d = document.createElement("div");
+            d.className = "flex";
+            d.innerHTML = "<dt></dt><dd></dd>";
+            d.firstChild.textContent = key;
+            d.lastChild.textContent = value || "—";
+            d.lastChild.style.overflowWrap = "anywhere";
+            $("facts").append(d);
+          }
+        } catch {
+          if (id === seq) {
+            $("decision").textContent = "Offline";
+            $("answer").textContent =
+              "Start the local server and reopen this request.";
+          }
+        }
+      }
+      document.querySelector("form").onsubmit = (e) => {
+        e.preventDefault();
+        const msg = $("input").value.trim();
+        if (!msg) return;
+        let t = [
+          "Test " + (cases.length - 4),
+          "Custom request",
+          msg,
+          "#d9e4f1",
+        ];
+        cases.unshift(t);
+        filter = false;
+        $("input").value = "";
+        show(t);
+      };
+      show(cases[0]);
+    </script>
+  </body>
+</html>

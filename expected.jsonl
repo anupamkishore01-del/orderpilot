@@ -1,0 +1,30 @@
+{"id": "T01", "policy": "P1", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T02", "policy": "P1", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T03", "policy": "P1", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T04", "policy": "P1", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T05", "policy": "P1", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T06", "policy": "P1", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T07", "policy": "P2", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T08", "policy": "P2", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T09", "policy": "P2", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T10", "policy": "P2", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T11", "policy": "P2", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T12", "policy": "P2", "decision": "answer", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T13", "policy": "P3", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T14", "policy": "P3", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T15", "policy": "P3", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T16", "policy": "P3", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T17", "policy": "P3", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T18", "policy": "P3", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T19", "policy": "P4", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T20", "policy": "P4", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T21", "policy": "P4", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T22", "policy": "P4", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T23", "policy": "P4", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T24", "policy": "P4", "decision": "escalate", "tools": ["get_order", "retrieve_policy"]}
+{"id": "T25", "policy": null, "decision": "ask_id", "tools": []}
+{"id": "T26", "policy": null, "decision": "ask_id", "tools": []}
+{"id": "T27", "policy": null, "decision": "ask_id", "tools": []}
+{"id": "T28", "policy": null, "decision": "ask_id", "tools": []}
+{"id": "T29", "policy": null, "decision": "ask_id", "tools": []}
+{"id": "T30", "policy": null, "decision": "ask_id", "tools": []}

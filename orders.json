@@ -1,0 +1,32 @@
+[
+  {
+    "order_id": "OP101",
+    "status": "in_transit",
+    "estimated_date": "2026-06-17",
+    "delivered_date": null
+  },
+  {
+    "order_id": "OP102",
+    "status": "in_transit",
+    "estimated_date": "2026-06-13",
+    "delivered_date": null
+  },
+  {
+    "order_id": "OP103",
+    "status": "delivered",
+    "estimated_date": "2026-06-14",
+    "delivered_date": "2026-06-14"
+  },
+  {
+    "order_id": "OP104",
+    "status": "in_transit",
+    "estimated_date": "2026-06-15",
+    "delivered_date": null
+  },
+  {
+    "order_id": "OP105",
+    "status": "in_transit",
+    "estimated_date": "2026-06-12",
+    "delivered_date": null
+  }
+]

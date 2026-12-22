@@ -1,0 +1,50 @@
+[
+  {
+    "id": "P1",
+    "title": "Delivery window",
+    "terms": "window transit upcoming estimate",
+    "text": "Use the estimated date for orders still within the delivery window. Arrival is not guaranteed.",
+    "decision": "answer",
+    "reply": "The estimated delivery date is {estimated_date}. The order is still within its delivery window."
+  },
+  {
+    "id": "P2",
+    "title": "Short delay",
+    "terms": "overdue short delay late",
+    "text": "For a delay of one to three days, report the delay and offer a manual investigation from day four.",
+    "decision": "answer",
+    "reply": "The order is {delay} late. You can request a manual investigation from day four."
+  },
+  {
+    "id": "P3",
+    "title": "Refund request",
+    "terms": "refund payment return reimbursement money",
+    "text": "All refunds require human approval. Do not promise or issue a payment.",
+    "decision": "escalate",
+    "reply": "A reviewer needs to assess your refund request. No payment has been issued."
+  },
+  {
+    "id": "P4",
+    "title": "Disputed delivery",
+    "terms": "disputed missing nonreceipt parcel",
+    "text": "If a delivered parcel is reported missing, ask a person to check the delivery evidence.",
+    "decision": "escalate",
+    "reply": "Tracking shows a delivery on {delivered_date}. A reviewer needs to investigate the missing parcel."
+  },
+  {
+    "id": "P5",
+    "title": "Extended delay",
+    "terms": "extended investigation delay",
+    "text": "Refer any delay over three days for manual investigation.",
+    "decision": "escalate",
+    "reply": "The order is {delay} late and needs a manual investigation."
+  },
+  {
+    "id": "P6",
+    "title": "Completed delivery",
+    "terms": "completed delivered confirmation",
+    "text": "Report the recorded delivery date for a status enquiry without a dispute.",
+    "decision": "answer",
+    "reply": "The order was marked delivered on {delivered_date}."
+  }
+]
